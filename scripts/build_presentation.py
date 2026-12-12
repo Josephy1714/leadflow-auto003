@@ -59,11 +59,15 @@ slides = [
 "If all attempts fail, the workflow records the failure and leaves the event available for a later retry.",
 "Event IDs are used to identify repeated events. Completed event IDs are not processed again; the duplicate is recorded in the log."
 ]),
-("7. Screenshots of the prototype", [
-"The following screenshots show the application interface, review queue, scoring rules and execution log.",
+("7. Screenshots: application and review queue", [
+"The screenshots below show the main application view and the queue used for human review.",
 ""
 ]),
-("8. Result and limitations", [
+("8. Screenshots: rules and execution log", [
+"These screenshots show the qualification rules and the local record of workflow events.",
+""
+]),
+("9. Result and limitations", [
 "The prototype demonstrates the requested workflow: trigger, validation, transformation, decision, human review and logged output.",
 "It uses synthetic data, browser local storage and a mock connector. The information is local to the browser and is not shared between users.",
 "This is an assignment prototype, not a production lead-management system. A real deployment would need secure storage, user authentication, access controls and real integration testing."
@@ -117,17 +121,12 @@ for idx, (heading, body) in enumerate(slides, start=1):
                 add_text(slide, line, 0.95, y, 11.4, 0.75 if len(line) > 115 else 0.48,
                          16, False, GREY)
                 y += 0.82 if len(line) > 115 else 0.58
-        if idx == 8:
-            # Actual application screenshots from the repository's evidence folder.
-            for name, x, y0 in [
-                ("overview.png", 0.95, 3.2),
-                ("review-queue.png", 6.95, 3.2),
-                ("business-rules.png", 0.95, 5.0),
-                ("execution-logs.png", 6.95, 5.0),
-            ]:
+        if idx in (8, 9):
+            names = ["overview.png", "review-queue.png"] if idx == 8 else ["business-rules.png", "execution-logs.png"]
+            for name, x in zip(names, [0.95, 6.95]):
                 p = IMG / name
                 if p.exists():
-                    slide.shapes.add_picture(str(p), Inches(x), Inches(y0), width=Inches(5.35))
+                    slide.shapes.add_picture(str(p), Inches(x), Inches(2.35), width=Inches(5.35))
         # Page number and restrained footer
         add_text(slide, f"AUTO-003 | Joseph Ombati | {idx}", 0.78, 7.12, 11.5, 0.18, 9, False, GREY)
 
@@ -159,16 +158,17 @@ for idx, (heading, body) in enumerate(slides, start=1):
     for line in body:
         if line:
             story.append(Paragraph(line.replace("&", "&amp;"), styles["BodyText2"]))
-    if idx == 8:
+    if idx in (8, 9):
         cells = []
-        for name in ["overview.png", "review-queue.png", "business-rules.png", "execution-logs.png"]:
+        names = ["overview.png", "review-queue.png"] if idx == 8 else ["business-rules.png", "execution-logs.png"]
+        for name in names:
             p = IMG / name
             if p.exists():
                 im = Image(str(p), width=125*mm, height=67*mm)
                 cells.append(im)
         if cells:
-            rows = [cells[:2], cells[2:4]]
-            t = Table(rows, colWidths=[128*mm, 128*mm], rowHeights=[70*mm, 70*mm])
+            rows = [cells[:2]]
+            t = Table(rows, colWidths=[128*mm, 128*mm], rowHeights=[70*mm])
             t.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"MIDDLE"),("ALIGN",(0,0),(-1,-1),"CENTER"),
                                    ("LEFTPADDING",(0,0),(-1,-1),4),("RIGHTPADDING",(0,0),(-1,-1),4)]))
             story.append(Spacer(1, 3*mm))
