@@ -25,3 +25,7 @@ Execution logs include timestamp, event ID, event type, message and metadata suc
 
 ## Security and limitations
 No credentials or secrets are required. No external network request is made by the workflow. Browser localStorage is single-browser, single-user demo persistence, not secure shared storage. The sample application is an assessment prototype, not a production CRM or multi-tenant SaaS service. Use synthetic data only.
+
+
+## Workflow export
+`workflow-spec.json` is the portable, machine-readable workflow definition. It records the trigger, input schema, validation and quarantine route, transformations, scoring rules, score-band routing, human approval gate, mock connector retry policy, idempotency rules, audit output and simulation-only safety boundary.
