@@ -81,8 +81,8 @@ def add_img(slide, name, x, y, w, h):
     p = IMG / name
     if not p.exists():
         raise FileNotFoundError(p)
-    pic = slide.shapes.add_picture(str(p), Inches(x), Inches(y), width=Inches(w), height=Inches(h))
-    # Screenshot is already 16:10; use contained picture, preserving actual captured proportions.
+    pic = slide.shapes.add_picture(str(p), Inches(x), Inches(y), width=Inches(w))
+    # Preserve the original browser screenshot aspect ratio; never stretch the captured UI.
     return pic
 
 # 1 — Cover
@@ -150,16 +150,16 @@ footer(s,4)
 
 # 5 — Product overview + review queue
 s=prs.slides.add_slide(blank); rect(s,0,0,13.333,7.5,WHITE); header(s,"04 / Product walkthrough","The dashboard makes the pipeline visible","Screens captured from the browser-rendered prototype using synthetic sample data.")
-add_img(s,"overview.png",0.72,2.08,7.0,4.38)
-add_img(s,"review-queue.png",7.98,2.08,4.62,4.38)
-txt(s,"OVERVIEW",0.78,6.58,3.0,0.22,9,BLUE,True)
-txt(s,"REVIEW QUEUE",8.03,6.58,3.0,0.22,9,BLUE,True)
+add_img(s,"overview.png",0.72,2.12,5.8,3.63)
+add_img(s,"review-queue.png",6.82,2.12,5.8,3.63)
+txt(s,"OVERVIEW",0.78,5.91,3.0,0.22,9,BLUE,True)
+txt(s,"REVIEW QUEUE",6.88,5.91,3.0,0.22,9,BLUE,True)
 footer(s,5)
 
 # 6 — Rules + test evidence
 s=prs.slides.add_slide(blank); rect(s,0,0,13.333,7.5,PALE); header(s,"05 / Quality assurance","Rules and tests are inspectable","The Test Lab executes the actual workflow functions against isolated test state, then restores the sample workspace.")
-add_img(s,"business-rules.png",0.72,2.08,6.0,3.75)
-add_img(s,"test-lab-7-of-7.png",6.98,2.08,5.62,3.75)
+add_img(s,"business-rules.png",0.72,2.12,5.8,3.63)
+add_img(s,"test-lab-7-of-7.png",6.82,2.12,5.8,3.63)
 rect(s,0.72,6.08,11.88,0.62,WHITE,True)
 txt(s,"BROWSER ACCEPTANCE RESULT",0.95,6.27,3.1,0.2,9,BLUE,True)
 txt(s,"7 / 7 passed",9.8,6.22,2.3,0.28,14,GREEN,True,align=PP_ALIGN.RIGHT)
