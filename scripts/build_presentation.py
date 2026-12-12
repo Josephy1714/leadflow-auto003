@@ -177,3 +177,5 @@ for idx, (heading, body) in enumerate(slides, start=1):
         story.append(PageBreak())
 doc.build(story)
 print(f"Created {PPT} ({PPT.stat().st_size:,} bytes) and {PDF} ({PDF.stat().st_size:,} bytes)")
+
+# Rebuild trigger: final screenshot layout and matching PDF pages.
