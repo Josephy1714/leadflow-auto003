@@ -20,3 +20,10 @@ Run the built-in Test Lab, which exercises the real workflow processing, quarant
 - Capture Execution Logs after normal and invalid events.
 - Capture Test Lab results.
 - Confirm the public deployment opens in a private/incognito browser without signing in.
+
+
+## Automated browser verification — 12 December 2026
+- Workflow acceptance suite: **7/7 passed**.
+- Responsive check: **21 view/viewport combinations** across 390 px, 768 px and 1440 px widths; **0 horizontal-overflow cases**.
+- Browser runtime: **0 uncaught JavaScript errors** during the responsive sweep.
+- Screenshots are captured by `scripts/capture_screenshots.js` on a local HTTP origin so browser storage and seeded synthetic events behave as they do in the deployed app.
