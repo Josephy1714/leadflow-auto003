@@ -9,6 +9,7 @@ const path = require('path');
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const html = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
   await page.setContent(html, { waitUntil: 'load' });
+  await page.evaluate(() => { if (!state.leads.length) runDemo(); });
 
   const shots = [
     ['overview', 'overview.png'],
