@@ -1,0 +1,98 @@
+{
+  "name": "LeadFlow AUTO-003 Lead Qualification",
+  "version": "1.0.0",
+  "execution_mode": "standalone_simulation",
+  "trigger": {
+    "type": "manual_form_or_seeded_synthetic_event",
+    "event_name": "lead.received"
+  },
+  "input_schema": {
+    "required": ["id", "name", "email", "company", "budget", "intent", "employees"],
+    "properties": {
+      "id": "string; stable idempotency key",
+      "name": "non-empty string",
+      "email": "valid email address",
+      "company": "non-empty string",
+      "budget": "non-negative number in USD",
+      "intent": "Low | Medium | High",
+      "employees": "non-negative integer"
+    }
+  },
+  "nodes": [
+    {
+      "id": "validate",
+      "type": "validation",
+      "on_success": "normalize",
+      "on_failure": "quarantine"
+    },
+    {
+      "id": "normalize",
+      "type": "transformation",
+      "operations": ["trim strings", "lowercase email", "coerce budget and employee count to numbers"],
+      "next": "score"
+    },
+    {
+      "id": "score",
+      "type": "decision",
+      "rules": [
+        {"when": "budget >= 5000", "points": 30},
+        {"when": "intent == High", "points": 30},
+        {"when": "business_email && company", "points": 20},
+        {"when": "employees >= 10", "points": 20}
+      ],
+      "score_cap": 100,
+      "next": "route"
+    },
+    {
+      "id": "route",
+      "type": "conditional",
+      "branches": [
+        {"when": "score >= 70", "decision": "Qualified", "next": "human_review"},
+        {"when": "score >= 40 && score <= 69", "decision": "Needs review", "next": "human_review"},
+        {"when": "score <= 39", "decision": "Not qualified", "next": "audit_log"}
+      ]
+    },
+    {
+      "id": "human_review",
+      "type": "approval_gate",
+      "required": true,
+      "allowed_actions": ["approve", "reject"],
+      "external_action_before_approval": false,
+      "next": "audit_log"
+    },
+    {
+      "id": "mock_connector",
+      "type": "simulated_connector",
+      "enabled_for_real_external_calls": false,
+      "max_attempts": 3,
+      "on_exhausted_failure": "log_failure_and_leave_event_retryable"
+    },
+    {
+      "id": "quarantine",
+      "type": "exception_route",
+      "stores": ["event_id", "raw_payload", "validation_errors", "timestamp"],
+      "next": "audit_log"
+    },
+    {
+      "id": "audit_log",
+      "type": "append_only_local_log",
+      "fields": ["timestamp", "event_id", "event_type", "message", "metadata"]
+    }
+  ],
+  "idempotency": {
+    "key": "event.id",
+    "completed_event_policy": "ignore_and_log_duplicate",
+    "failed_event_policy": "do_not_mark_complete; allow_same_id_retry"
+  },
+  "safety": {
+    "external_services_connected": false,
+    "outbound_actions": false,
+    "human_review_required_for_qualified_and_review_band": true,
+    "data_policy": "synthetic_demo_data_only"
+  },
+  "outputs": {
+    "lead_records": "CSV",
+    "execution_logs_and_quarantine": "JSON",
+    "persistence": "browser_localStorage"
+  }
+}
