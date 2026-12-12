@@ -1,49 +1,98 @@
-# LeadFlow — AUTO-003 Lead Qualification
+# LeadFlow — AUTO-003 Lead Qualification Draft
 
-A standalone, browser-based lead qualification and human-review prototype for the Creare Mind AUTO-003 assessment.
+**Assessment:** Creare Mind · AI Automations · Individual Assignment AUTO-003  
+**Author:** Joseph Ombati  
+**Application:** [Live prototype](https://leadflow-auto003-app.vercel.app)  
+**Repository:** [Josephy1714/leadflow-auto003](https://github.com/Josephy1714/leadflow-auto003)
 
-## Run locally
-1. Download or clone this repository.
+## 1. Project overview
+
+LeadFlow is a standalone browser prototype that demonstrates a lead-qualification workflow for a fictional client. It accepts synthetic lead events, validates and normalizes their data, applies a transparent scoring policy, routes records to the appropriate outcome, requires a human decision for reviewable leads, and records execution results.
+
+The implementation is intentionally limited to a simulated environment. It does not connect to a real CRM, send email, contact leads, or make external API calls.
+
+## 2. Run the application
+
+1. Clone or download this repository.
 2. Open `index.html` in a modern browser.
-3. No build step, account, API key, backend, or external service is required.
+3. The prototype runs without a build step, account, API key, backend, or external service.
 
-## Workflow
-1. **Trigger:** add a lead through the form. The sample dataset is loaded on first run.
-2. **Validate:** required fields, email syntax, non-negative budget and integer employee count, and allowed intent values are checked.
-3. **Transform:** values are trimmed, email is lowercased, and numeric values are normalized.
-4. **Decide:** deterministic rules assign a score from 0–100.
-5. **Review:** qualified and needs-review leads wait for a human approve/reject decision.
-6. **Log:** event outcomes and review decisions are recorded in the execution log.
+The application uses browser `localStorage` for demo persistence. Data is local to the browser profile.
 
-## Scoring policy
-- Budget at least USD 5,000: +30
-- High purchase intent: +30
-- Business email and company: +20
-- At least 10 employees: +20
-- 70–100: Qualified; 40–69: Needs review; 0–39: Not qualified.
+## 3. Workflow
 
-Free email domains do not earn the business-email points. The policy is visible in the Business Rules screen.
+1. **Trigger:** a lead is submitted through the manual form or loaded from synthetic sample data.
+2. **Validation:** required fields, email format, budget, employee count, and allowed intent values are checked.
+3. **Transformation:** strings are trimmed, email is lowercased, and numeric values are normalized.
+4. **Decision:** a deterministic scoring policy assigns a score from 0 to 100.
+5. **Routing:** the score determines whether the lead is Qualified, Needs review, or Not qualified.
+6. **Human review:** Qualified and Needs review leads wait for an explicit approve/reject decision.
+7. **Audit output:** processing, review, quarantine, duplicate, and failure events are written to the local execution log.
 
-## Safety boundaries
-This is a simulation. It does not connect to a CRM, send email, contact leads, or call external APIs. Human approval only records a local simulated decision. State is stored in the current browser's localStorage; it is not a multi-user database. Use synthetic data only.
+## 4. Qualification rules
 
-## Test lab
-Open **Test lab** and run all checks. The checks execute the actual workflow functions for normal qualification, invalid-event quarantine, duplicate suppression, three-attempt connector failure, same-ID recovery, and human approve/reject audit trails. The suite runs against isolated in-memory state and restores the current demo data afterward. See [TEST-PLAN.md](TEST-PLAN.md) for the manual acceptance checklist.
+| Rule | Points |
+|---|---:|
+| Budget is at least USD 5,000 | 30 |
+| Purchase intent is High | 30 |
+| Business email and company are provided | 20 |
+| Employee count is at least 10 | 20 |
+| **Maximum** | **100** |
 
-## Files
-- `index.html` — responsive application and workflow implementation
-- `implementation-notes.md` — design decisions, data model and limitations
-- `TEST-PLAN.md` — acceptance scenarios and expected results
-- `workflow-spec.json` — portable workflow export (nodes, routes, retry policy, idempotency and safety boundaries)
-- `scripts/` — browser evidence capture and PowerPoint generation
+| Score | Result |
+|---|---|
+| 70–100 | Qualified |
+| 40–69 | Needs review |
+| 0–39 | Not qualified |
 
+The Business Rules view in the application displays the same policy. Free email domains do not earn the business-email points.
 
-## Assessment submission
-- [AUTO-003 presentation (PPTX)](AUTO-003-LeadFlow-Presentation.pptx)
-- Browser evidence screenshots: [overview](evidence/screenshots/overview.png), [review queue](evidence/screenshots/review-queue.png), [business rules](evidence/screenshots/business-rules.png), [execution logs](evidence/screenshots/execution-logs.png), and [Test Lab — 7/7](evidence/screenshots/test-lab-7-of-7.png).
-- The presentation and evidence are generated by the GitHub Actions workflow in `.github/workflows/build-submission.yml`; the browser suite must pass before the deck is committed.
-- Public preview: https://leadflow-auto003-app.vercel.app
+## 5. Error handling and repeat events
 
+- Invalid records are quarantined with their validation reasons.
+- The mock connector has a bounded maximum of three attempts.
+- An exhausted simulated failure is logged and is not marked as completed, so the same event ID can be retried.
+- Completed event IDs are treated as duplicates on repeat submission and are logged rather than processed again.
+- Human review decisions are recorded locally. Approval does not initiate an external action.
 
-## Verification record
-On 12 December 2026, the browser acceptance suite passed **7/7**. A responsive sweep covered 21 page/view combinations at 390 px, 768 px and 1440 px viewport widths with zero horizontal overflow and zero uncaught JavaScript errors. The evidence screenshots and presentation are generated in GitHub Actions.
+## 6. Repository map
+
+| Path | Purpose |
+|---|---|
+| `index.html` | Browser application and workflow implementation |
+| `implementation-notes.md` | Design, data model, processing details, and limitations |
+| `workflow-spec.json` | Portable machine-readable workflow description |
+| `TEST-PLAN.md` | Acceptance scenarios and expected results |
+| `scripts/` | Browser evidence and presentation-generation scripts |
+| `evidence/` | Captured application screenshots |
+| `.github/workflows/` | Automated build and evidence workflow |
+| `AUTO-003-LeadFlow-Presentation.pptx` | PowerPoint currently stored in the repository |
+
+## 7. Documentation and assessment files
+
+- [Submission guide and deliverable register](SUBMISSION.md)
+- [Implementation notes](implementation-notes.md)
+- [Workflow specification](workflow-spec.json)
+- [Acceptance test plan](TEST-PLAN.md)
+- [Evidence screenshots](evidence/screenshots/)
+- [PowerPoint currently in the repository](AUTO-003-LeadFlow-Presentation.pptx)
+
+**Presentation version note:** the PowerPoint currently committed above is the earlier deck. A revised student-style presentation was prepared separately, but it has not yet replaced the repository copy. A PDF of that revised deck is also not currently committed. See [SUBMISSION.md](SUBMISSION.md) for the exact handoff status. Do not assume the repository PowerPoint is the revised version.
+
+## 8. Verification record
+
+The project documentation records the browser acceptance suite as 7/7 passed and a responsive sweep across 21 viewport/view combinations at 390 px, 768 px, and 1440 px, with no horizontal overflow and no uncaught JavaScript errors in that run. See [TEST-PLAN.md](TEST-PLAN.md) for the scenarios and scope.
+
+These are implementation test results, not an assessment grade or a claim of lecturer approval.
+
+## 9. Limitations
+
+- Browser-local persistence only; no shared database.
+- No user authentication or multi-user access control.
+- Mock connector only; no real external integration.
+- Synthetic demonstration data only.
+- This is an assessment prototype, not a production CRM or production SaaS service.
+
+## 10. Live demonstration
+
+[Open the deployed LeadFlow prototype](https://leadflow-auto003-app.vercel.app)
