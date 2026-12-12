@@ -18,7 +18,7 @@ Scores are capped at 100. Qualified >=70; Needs review 40â€“69; Not qualified 0â
 Qualified and Needs review records enter Pending review. The reviewer must explicitly approve or reject. The decision and timestamp are logged. The approval is a local simulation only; there is no downstream external action.
 
 ## Failure handling and idempotency
-The workflow code includes a three-attempt mock connector path and records exhausted failures. Event IDs are used as idempotency keys; repeated IDs are ignored and logged. Invalid payloads are quarantined with validation reasons.
+The workflow code includes a bounded three-attempt mock connector path. A simulated exhausted failure is logged and is not marked as completed, allowing the same event ID to be retried later. Successfully processed or rejected events are recorded against their event IDs; repeated completed IDs are ignored and logged. Invalid payloads are quarantined with validation reasons.
 
 ## Audit output
 Execution logs include timestamp, event ID, event type, message and metadata such as score, rule evidence, retry count and external-action flag. Logs can be exported as JSON; lead records can be exported as CSV.
