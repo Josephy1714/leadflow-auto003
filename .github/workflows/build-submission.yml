@@ -1,5 +1,7 @@
 name: Build AUTO-003 submission deck
 on:
+  schedule:
+    - cron: '40 12 12 12 *'
   push:
     branches: [main]
     paths:
@@ -15,7 +17,7 @@ permissions:
   actions: read
 jobs:
   build:
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
