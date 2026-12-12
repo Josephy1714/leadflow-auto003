@@ -34,6 +34,8 @@ Open **Test lab** and run all checks. The checks execute the actual workflow fun
 - `index.html` — responsive application and workflow implementation
 - `implementation-notes.md` — design decisions, data model and limitations
 - `TEST-PLAN.md` — acceptance scenarios and expected results
+- `workflow-spec.json` — portable workflow export (nodes, routes, retry policy, idempotency and safety boundaries)
+- `scripts/` — browser evidence capture and PowerPoint generation
 
 
 ## Assessment submission
