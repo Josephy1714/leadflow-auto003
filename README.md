@@ -65,19 +65,21 @@ The Business Rules view in the application displays the same policy. Free email 
 | `TEST-PLAN.md` | Acceptance scenarios and expected results |
 | `scripts/` | Browser evidence and presentation-generation scripts |
 | `evidence/` | Captured application screenshots |
-| `.github/workflows/` | Automated build and evidence workflow |
-| `AUTO-003-LeadFlow-Presentation.pptx` | PowerPoint currently stored in the repository |
+| `.github/workflows/` | Automated browser evidence and document build workflow |
+| `AUTO-003-LeadFlow-Presentation.pptx` | Student-style PowerPoint presentation |
+| `AUTO-003-LeadFlow-Presentation.pdf` | Matching PDF version of the presentation |
 
-## 7. Documentation and assessment files
+## 7. Submission documents
 
-- [Submission guide and deliverable register](SUBMISSION.md)
+- [Submission guide](SUBMISSION.md)
+- [PowerPoint presentation](AUTO-003-LeadFlow-Presentation.pptx)
+- [PDF presentation](AUTO-003-LeadFlow-Presentation.pdf)
 - [Implementation notes](implementation-notes.md)
 - [Workflow specification](workflow-spec.json)
 - [Acceptance test plan](TEST-PLAN.md)
 - [Evidence screenshots](evidence/screenshots/)
-- [PowerPoint currently in the repository](AUTO-003-LeadFlow-Presentation.pptx)
 
-**Presentation version note:** the PowerPoint currently committed above is the earlier deck. A revised student-style presentation was prepared separately, but it has not yet replaced the repository copy. A PDF of that revised deck is also not currently committed. See [SUBMISSION.md](SUBMISSION.md) for the exact handoff status. Do not assume the repository PowerPoint is the revised version.
+The PowerPoint and PDF are generated from the same presentation source script. The build workflow commits both files to the repository after successful generation.
 
 ## 8. Verification record
 
