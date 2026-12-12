@@ -1,0 +1,56 @@
+name: Build AUTO-003 submission deck
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'README.md'
+      - 'implementation-notes.md'
+      - 'TEST-PLAN.md'
+      - 'scripts/**'
+      - '.github/workflows/build-submission.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  build:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser and presentation dependencies
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m pip install python-pptx
+      - name: Capture real prototype screens and run browser acceptance suite
+        run: node scripts/capture_screenshots.js
+      - name: Build presentation
+        run: python scripts/build_presentation.py
+      - name: Commit presentation and evidence screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add AUTO-003-LeadFlow-Presentation.pptx evidence/screenshots/
+          git commit -m "Build AUTO-003 presentation and browser evidence [skip ci]" || echo "No new presentation changes"
+          git push
+      - name: Upload submission bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: AUTO-003-LeadFlow-submission
+          path: |
+            AUTO-003-LeadFlow-Presentation.pptx
+            evidence/screenshots/
+          retention-days: 30
