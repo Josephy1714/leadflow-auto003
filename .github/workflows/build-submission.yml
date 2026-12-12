@@ -34,16 +34,16 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-          python -m pip install python-pptx
+          python -m pip install python-pptx reportlab pillow
       - name: Capture real prototype screens and run browser acceptance suite
         run: node scripts/capture_screenshots.js
       - name: Build presentation
         run: python scripts/build_presentation.py
-      - name: Commit presentation and evidence screenshots
+      - name: Commit PowerPoint, PDF and evidence screenshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add AUTO-003-LeadFlow-Presentation.pptx evidence/screenshots/
+          git add AUTO-003-LeadFlow-Presentation.pptx AUTO-003-LeadFlow-Presentation.pdf evidence/screenshots/
           git commit -m "Build AUTO-003 presentation and browser evidence [skip ci]" || echo "No new presentation changes"
           git push
       - name: Upload submission bundle
@@ -52,5 +52,6 @@ jobs:
           name: AUTO-003-LeadFlow-submission
           path: |
             AUTO-003-LeadFlow-Presentation.pptx
+            AUTO-003-LeadFlow-Presentation.pdf
             evidence/screenshots/
           retention-days: 30
