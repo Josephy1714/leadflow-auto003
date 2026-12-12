@@ -28,7 +28,7 @@ Free email domains do not earn the business-email points. The policy is visible 
 This is a simulation. It does not connect to a CRM, send email, contact leads, or call external APIs. Human approval only records a local simulated decision. State is stored in the current browser's localStorage; it is not a multi-user database. Use synthetic data only.
 
 ## Test lab
-Open **Test lab** and run all checks. The checks cover scoring, invalid data, score bands, bounded retry policy, human review requirement, duplicate identity, and the absence of external integrations. See [TEST-PLAN.md](TEST-PLAN.md) for the manual acceptance checklist.
+Open **Test lab** and run all checks. The checks execute the actual workflow functions for normal qualification, invalid-event quarantine, duplicate suppression, three-attempt connector failure, same-ID recovery, and human approve/reject audit trails. The suite runs against isolated in-memory state and restores the current demo data afterward. See [TEST-PLAN.md](TEST-PLAN.md) for the manual acceptance checklist.
 
 ## Files
 - `index.html` — responsive application and workflow implementation
